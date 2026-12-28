@@ -29,7 +29,7 @@
 
  **What I take from it :** I will measure the effect with statistics and matched pairs, then check whether deep models fed with weather tell a similar story. The dataset only contains accidents, so I must add the hours with none. I also have no traffic volume, and my results will be associations, not proof of cause.
 
-## Definitions
+#### Definitions
 
  - **Matched pairs :** comparing a rainy hour with a similar dry one (same place, weekday and hour).
  - **Regression :** a model that predicts a number from several factors.

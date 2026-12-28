@@ -21,6 +21,7 @@
  - **Mann-Whitney U test :** a test for comparing the values or ranks of a numeric measure between two independent groups, without requiring normally distributed data.
  - **Matched pairs :** pairing an exposed observation (for example, a rainy hour) with a similar comparison observation (a dry hour at the same place and time) to reduce differences between the groups.
  - **Regression :** a method for estimating how an outcome is associated with one or more input variables.
+ - **Statistical model :** a simplified mathematical description of how an outcome is related to one or more factors, used to explain patterns or make estimates.
  - **Logistic regression :** a regression model that estimates the probability of a binary outcome, such as whether an hour has an accident.
  - **Poisson regression :** a regression model for counts of events, such as the number of accidents in an hour.
  - **Negative binomial regression :** a count regression that can handle overdispersion, when counts vary more than a Poisson model expects.

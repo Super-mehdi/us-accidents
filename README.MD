@@ -69,29 +69,20 @@
 
 To study how precipitation and other environmental factors relate to accident occurrence, prior work generally relies on three main families of approaches:
 
-    1. Statistical & Classical Machine Learning Models
+1. **Statistical & Classical Machine Learning Models**
+   - **Approaches:** Simple statistical tests (e.g., chi-square, Mann-Whitney), logistic regression (binary outcomes), count regressions such as Poisson or negative binomial regression (event counts/overdispersion), and tabular ML models (e.g., decision trees/boosted trees).
+   - **Role:** Establish fast, readable baselines, check variable directions, and model general associations or risk scores.
+   - **Limitation:** Sensitive to missing confounders (such as traffic volume or reporting bias), so coefficients describe association rather than guaranteed causation.
 
-        **Approaches:** Simple statistical tests (e.g., chi-square, Mann-Whitney), logistic regression (binary outcomes), count regressions such as Poisson or negative binomial regression (event counts/overdispersion), and tabular ML models (e.g., decision trees/boosted trees).
+2. **Causal & Quasi-Experimental Designs**
+   - **Approaches:** Matched pairs / matching, Difference-in-Differences (DiD), and threshold/discontinuity comparisons (e.g., right before vs. right after an event, or comparing near-identical conditions differing mainly in weather).
+   - **Role:** Approximate real-world causal effects by reducing obvious selection and context differences.
+   - **Limitation:** Still constrained by observational data quality and unobserved factors; rarely a complete proof on raw logs.
 
-        **Role:** Establish fast, readable baselines, check variable directions, and model general associations or risk scores.
-
-        **Limitation:** Sensitive to missing confounders (such as traffic volume or reporting bias), so coefficients describe association rather than guaranteed causation.
-
-    2. Causal & Quasi-Experimental Designs
-
-        **Approaches:** Matched pairs / matching, Difference-in-Differences (DiD), and threshold/discontinuity comparisons (e.g., right before vs. right after an event, or comparing near-identical conditions differing mainly in weather).
-
-        **Role:** Approximate real-world causal effects by reducing obvious selection and context differences.
-
-        **Limitation:** Still constrained by observational data quality and unobserved factors; rarely a complete proof on raw logs.
-
-    3. Deep Learning & Post-Hoc Model Auditing
-
-        **Approaches:** Sequence and neural architectures (e.g., MLPs, LSTMs, GRUs, or spatio-temporal variants) paired with auditing methods—ablations (removing/toggling feature groups), perturbation/counterfactual curves (varying one input while holding others fixed), and attribution (gradients, SHAP).
-
-        **Role:** Capture non-linear interactions and temporal carry-over effects, then inspect how the trained model's risk predictions react to inputs.
-
-        **Limitation:** Audits model-implied sensitivity (what the network learned), not direct physical causation, and inherits the ceiling of the underlying dataset.
+3. **Deep Learning & Post-Hoc Model Auditing**
+   - **Approaches:** Sequence and neural architectures (e.g., MLPs, LSTMs, GRUs, or spatio-temporal variants) paired with auditing methods—ablations (removing/toggling feature groups), perturbation/counterfactual curves (varying one input while holding others fixed), and attribution (gradients, SHAP).
+   - **Role:** Capture non-linear interactions and temporal carry-over effects, then inspect how the trained model's risk predictions react to inputs.
+   - **Limitation:** Audits model-implied sensitivity (what the network learned), not direct physical causation, and inherits the ceiling of the underlying dataset.
 
 # Approach
  

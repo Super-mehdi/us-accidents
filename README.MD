@@ -44,4 +44,44 @@
  - **SHAP :** a way to estimate how much each input contributed to a model's prediction.
  - **Association vs cause :** two things happening together does not prove that one produces the other.
 
+# Approach
+ 
+ In order to make sure I am not missing out on any approach and that I am keeping an open spirit. I will give time to each and every single approach, so that I could have sort of a benchmark at the end of the project. 
+
+Thus, the project will be carried in 5 iterations, each one trying a new approach : 
+
+- **Iteration 1:** Simple statistical tests and data visualization.
+- **Iteration 2:** The matched pairs technique.
+- **Iteration 3:** Regression (Negative binomial or poisson).
+- **Iteration 4:** MLP
+- **Iteration 5:** LSTM
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
  

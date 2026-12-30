@@ -1,0 +1,14 @@
+{
+  "dataset": "small",
+  "train_year": 2021,
+  "test_year": 2022,
+  "counties": 49,
+  "test_rows": 378831,
+  "test_accidents": 50767,
+  "metric": "mean Poisson deviance on the test year, lower is better",
+  "always_the_training_average": 0.63572,
+  "place_and_time_baseline": 0.49632,
+  "with_weather": 0.49467,
+  "rainy_hours_baseline": 0.6664,
+  "rainy_hours_with_weather": 0.62361
+}

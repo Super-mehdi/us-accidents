@@ -8,7 +8,7 @@
  
  **Environment :** PC with the small dataset and Google Colab when using the big one. Thus, all notebooks should account for that eventual switch of datasets.
  
- **AI assistant :** Permitted. I will be using OpenCode (I am broke haha).
+ **AI assistant :** Permitted. I am using OpenCode (I am broke haha) and Claude Code.
 
 # Research 
 
@@ -89,38 +89,64 @@ To study how precipitation and other environmental factors relate to accident oc
  
  In order to make sure I am not missing out on any approach and that I am keeping an open spirit. I will give time to each and every single approach, so that I could have sort of a benchmark at the end of the project. 
 
-Thus, the project will be carried in 5 iterations, each one trying a new approach : 
+Thus, the project will be carried in 3 iterations, each one trying a new approach : 
 
 - **Iteration 1:** Simple statistical tests and models.
 - **Iteration 2:** Causal & Quasi-Experimental Designs
 - **Iteration 3:** Deep Learning & Post-Hoc Model Auditing
 
- 
+# Iteration 1 : Statistical tests and models
 
+ **Status :** done on the 500K dataset, not yet run on the full one. Everything is in [`notebooks/iteration_1.ipynb`](notebooks/iteration_1.ipynb).
 
+ **Question :** for the same place and a comparable time, how does the number of reported accidents change with weather conditions?
 
+## What was done
 
+ 1. **Cleaning :** counted repeated records once, and removed roadworks and the periods when data collection stopped.
+ 2. **Hourly table :** one row per county and hour, including the hours with no accident. It covers 49 busy counties in 2021 and 2022 (799,190 rows, 100,360 accidents).
+ 3. **Weather :** added airport measurements from the [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/request/download.phtml) to every row, because the dataset only gives the weather of accidents.
+ 4. **Tests :** chi-square and Mann-Whitney, to compare the raw data.
+ 5. **Models :** Poisson and negative binomial regressions. A baseline knows only the place and time, and a second model adds the weather.
+ 6. **Evaluation :** trained on 2021 and tested on 2022. The effects were then estimated again on 2022, on 2020, with a single source and with 97 counties.
 
+## Results
 
+ **Effects**, compared with similar places and times. For example, ×1.46 means 46% more accidents. Rain is compared with dry hours, snow with hours without snow, temperature with 50-70°F, and visibility with 10 miles or more.
 
+| Factor | 2021 | 2022 | Conclusion |
+|---|---|---|---|
+| Trace of rain | ×1.20 | ×1.15 | More accidents |
+| Light rain | ×1.46 | ×1.38 | More accidents |
+| Moderate rain | ×1.82 | ×1.79 | More accidents |
+| Heavy rain | ×1.80 | ×1.51 | More accidents, size less certain |
+| Snow | ×1.28 | ×1.53 | More accidents, but unclear in 2020 |
+| Visibility under 3 miles | ×1.11 | ×1.15 | Slightly more, but unclear in 2020 |
+| 70-90°F | ×1.07 | ×1.10 | Slightly more, but absent in 2020 |
+| Freezing | ×1.11 | ×1.01 | No stable link |
+| 90°F or more | ×1.16 | ×0.96 | No stable link |
+| Wind, humidity, pressure | | | No stable link |
 
+ **Predictions on 2022**, measured with Poisson deviance (lower is better). These are the scores to beat in the next iterations.
 
+| Model | All hours | Rainy hours |
+|---|---|---|
+| Place and time only | 0.4963 | 0.6664 |
+| **With weather** | **0.4947** (0.33% better) | **0.6236** (6.4% better) |
 
+ **What I take from it :**
+ - Rain has the clearest link with accidents: it holds in every check.
+ - Weather improves the predictions mostly in rainy hours. Place and time explain most of the rest.
+ - Raw comparisons can mislead: freezing hours seemed safer until place and time were taken into account.
 
+## Limits
 
+ - These are associations, not proof of cause, and there is no traffic volume.
+ - Only reported accidents are counted, in busy and mostly urban counties.
+ - One airport represents a whole county.
 
+## Files for the next iterations
 
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
+ - `data/processed/hourly_table_small.csv.gz` : the hourly table (not in git, the notebook creates it).
+ - `reports/iteration_1_scores_small.json` : the scores.
+ - `reports/iteration_1_effects_small.csv` : the effects with their confidence intervals.

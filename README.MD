@@ -150,3 +150,49 @@ Thus, the project will be carried in 3 iterations, each one trying a new approac
  - `data/processed/hourly_table_small.csv.gz` : the hourly table (not in git, the notebook creates it).
  - `reports/iteration_1_scores_small.json` : the scores.
  - `reports/iteration_1_effects_small.csv` : the effects with their confidence intervals.
+
+# Iteration 2 : Quasi-experimental designs
+
+ **Status :** done on the 500K dataset, not yet run on the full one. Everything is in [`notebooks/iteration_2.ipynb`](notebooks/iteration_2.ipynb).
+
+ **Question :** during the hours when it rained, how many more (or fewer) accidents were reported than if those same hours had stayed dry?
+
+## What was done
+
+ 1. **Data :** same hourly table as iteration 1, without the holidays because their traffic is unusual.
+ 2. **Matched pairs :** each rainy hour is compared with dry hours of the same county, weekday and hour, 1 or 2 weeks before or after. 98.7% of the rainy hours have a match. The same is done for the other weather factors.
+ 3. **Event study :** accidents from 6 hours before to 3 hours after the start of rain, compared with a dry day (difference-in-differences).
+ 4. **Evaluation :** placebo tests, other matching rules, a temperature check, 2021 against 2022, and a comparison with iteration 1.
+
+## Results
+
+ For example, ×1.49 means 49% more accidents than in the matched dry hours.
+
+| Factor | Effect | 95% interval | Conclusion |
+|---|---|---|---|
+| **Any measurable rain** | **×1.58** | 1.47 to 1.74 | More accidents |
+| Trace of rain | ×1.22 | 1.15 to 1.34 | More accidents |
+| Light rain | ×1.49 | 1.39 to 1.62 | More accidents |
+| Moderate rain | ×1.90 | 1.69 to 2.21 | More accidents |
+| Heavy rain | ×1.76 | 1.51 to 2.24 | More accidents |
+| Snow | ×2.02 | 1.58 to 2.56 | More accidents, size less certain |
+| Freezing | ×1.15 | 0.99 to 1.37 | Not concluded |
+| Low visibility, wind, heat, humidity, low pressure (dry weather) | ×0.98 to ×1.02 | | No clear effect |
+
+ **What I take from it :**
+ - Accidents rise when the rain starts (×1.37 over the first 4 hours), not before.
+ - The effect of rain survives every check: the placebos show no effect, and the other matching rules give ×1.56 to ×1.64.
+ - Both iterations give very close effects for rain and snow, with two very different methods.
+ - Low visibility seemed risky on its own in iteration 1 (×1.39), but much of it was probably rain or snow.
+
+## Limits
+
+ - Strong evidence, but not a proof of cause: rain is not assigned at random, and some factors are not observed.
+ - It measures reported accidents, not the risk per trip.
+ - It describes rainy weather as a whole, with the wind and low visibility that come with it.
+ - The matches of hot and freezing hours are often almost as hot or cold, so these factors are hard to judge.
+
+## Files
+
+ - `reports/iteration_2_effects_small.csv` : the effects with their confidence intervals.
+ - `data/processed/matched_pairs_small.csv.gz` and `rain_starts_small.csv.gz` : the pairs and the starts of rain (not in git, the notebook creates them).

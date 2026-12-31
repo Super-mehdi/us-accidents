@@ -1,0 +1,62 @@
+estimate,factor,ratio,low,high
+"matched pairs, both years",rain: any measurable,1.5834,1.4675,1.7375
+"matched pairs, both years",rain: trace,1.2249,1.1474,1.3385
+"matched pairs, both years",rain: light,1.4947,1.3923,1.6249
+"matched pairs, both years",rain: moderate,1.8976,1.6904,2.2112
+"matched pairs, both years",rain: heavy,1.7618,1.5113,2.2359
+"matched pairs, both years",Snow,2.0202,1.5821,2.5579
+"matched pairs, both years","Low visibility, under 3 miles",1.0193,0.944,1.1064
+"matched pairs, both years","Strong wind, 20 mph or more",0.9859,0.9089,1.0718
+"matched pairs, both years","Freezing, 32 F or less",1.1459,0.9935,1.3727
+"matched pairs, both years","Hot, 90 F or more",0.9891,0.9383,1.0453
+"matched pairs, both years","Very humid, 90% or more",0.9948,0.9285,1.0575
+"matched pairs, both years","Low pressure, under 1009 hPa",0.9824,0.9466,1.027
+"matched pairs, 2021",rain: any measurable,1.5708,1.4383,1.7382
+"matched pairs, 2021",rain: trace,1.259,1.1663,1.3776
+"matched pairs, 2021",rain: light,1.4901,1.3591,1.6504
+"matched pairs, 2021",rain: moderate,1.8238,1.5825,2.1362
+"matched pairs, 2021",rain: heavy,1.8018,1.4761,2.3256
+"matched pairs, 2021",Snow,2.0202,1.4816,2.7883
+"matched pairs, 2021","Low visibility, under 3 miles",1.0188,0.9264,1.1545
+"matched pairs, 2021","Strong wind, 20 mph or more",0.9688,0.8456,1.1008
+"matched pairs, 2021","Freezing, 32 F or less",1.1976,0.9983,1.517
+"matched pairs, 2021","Hot, 90 F or more",1.0005,0.9242,1.0927
+"matched pairs, 2021","Very humid, 90% or more",0.9837,0.9104,1.0543
+"matched pairs, 2021","Low pressure, under 1009 hPa",0.9856,0.9384,1.0313
+"matched pairs, 2022",rain: any measurable,1.5972,1.4773,1.7779
+"matched pairs, 2022",rain: trace,1.1918,1.1039,1.3263
+"matched pairs, 2022",rain: light,1.4998,1.4103,1.6349
+"matched pairs, 2022",rain: moderate,1.9811,1.7035,2.4626
+"matched pairs, 2022",rain: heavy,1.7215,1.4022,2.4068
+"matched pairs, 2022",Snow,2.0201,1.5863,2.4992
+"matched pairs, 2022","Low visibility, under 3 miles",1.0203,0.8642,1.1762
+"matched pairs, 2022","Strong wind, 20 mph or more",0.9976,0.8918,1.111
+"matched pairs, 2022","Freezing, 32 F or less",1.0939,0.9414,1.2743
+"matched pairs, 2022","Hot, 90 F or more",0.9809,0.921,1.0511
+"matched pairs, 2022","Very humid, 90% or more",1.0093,0.921,1.1009
+"matched pairs, 2022","Low pressure, under 1009 hPa",0.9796,0.9171,1.0571
+"event study, both years",effect (after / before),1.3695,1.272,1.5183
+"event study, 2021",effect (after / before),1.4919,1.3278,1.7062
+"event study, 2022",effect (after / before),1.2614,1.1439,1.4395
+placebo,real rain (main result),1.5834,1.4675,1.7375
+placebo,fake rain,1.0189,0.9719,1.0603
+placebo,rain tomorrow,0.9834,0.9388,1.039
+placebo,rain in two days,1.0406,0.9952,1.1005
+"other rules, any measurable rain",main rule,1.5834,1.4675,1.7375
+"other rules, any measurable rain",1 week,1.5686,1.4474,1.7278
+"other rules, any measurable rain",4 weeks,1.5559,1.4427,1.7075
+"other rules, any measurable rain",no dry hour required before,1.5782,1.4613,1.7306
+"other rules, any measurable rain",6 dry hours before,1.5745,1.455,1.7351
+"other rules, any measurable rain",12 dry hours before,1.5762,1.4605,1.7305
+"other rules, any measurable rain",holidays kept,1.5902,1.4818,1.7288
+"other rules, any measurable rain",matches on both sides only,1.5858,1.4473,1.7628
+"other rules, any measurable rain",temperature within 5 F,1.6369,1.4908,1.8404
+"other rules, snow",main rule,2.0202,1.5821,2.5579
+"other rules, snow",1 week,2.0373,1.5619,2.6585
+"other rules, snow",4 weeks,2.0776,1.6203,2.6405
+"other rules, snow",no dry hour required before,2.0302,1.5767,2.6143
+"other rules, snow",6 dry hours before,2.0654,1.6114,2.6413
+"other rules, snow",12 dry hours before,2.0805,1.6015,2.7353
+"other rules, snow",holidays kept,1.952,1.5288,2.5233
+"other rules, snow",matches on both sides only,2.0328,1.5721,2.6239
+"other rules, snow",temperature within 5 F,2.1348,1.5152,3.2736

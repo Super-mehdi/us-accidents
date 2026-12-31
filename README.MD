@@ -196,3 +196,58 @@ Thus, the project will be carried in 3 iterations, each one trying a new approac
 
  - `reports/iteration_2_effects_small.csv` : the effects with their confidence intervals.
  - `data/processed/matched_pairs_small.csv.gz` and `rain_starts_small.csv.gz` : the pairs and the starts of rain (not in git, the notebook creates them).
+
+
+# Iteration 3 : Deep learning and audit
+
+ **Status :** done on the 500K dataset, not yet run on the full one. Everything is in [`notebooks/iteration_3.ipynb`](notebooks/iteration_3.ipynb).
+
+ **Question :** can a neural network predict the accidents of 2022 better than iteration 1, and has it learned the same effect of rain as iteration 2?
+
+## What was done
+
+ 1. **Data :** same hourly table, plus the weather of the 24 previous hours and the recent level of accidents (7 and 28 days, at least 24 hours old).
+ 2. **Models :** an MLP and a GRU, with and without weather, with and without past accidents. The final model is the GRU with both.
+ 3. **Training :** on 2021 only, with some weeks kept aside to choose the settings. 2022 is used once, at the end.
+ 4. **Audit :** the predictions are tested on the matched pairs of iteration 2, then with the rain replaced by dry weather.
+
+## Results
+
+ **Predictions on 2022**, measured with Poisson deviance (lower is better).
+
+| Model | All hours | Rainy hours |
+|---|---|---|
+| Iteration 1, with weather | 0.4947 | 0.6236 |
+| GRU, same kind of information as iteration 1 | 0.5129 | 0.6386 |
+| Boosted trees, with past accidents | 0.4738 | 0.5976 |
+| MLP, with past accidents | 0.4712 | 0.5881 |
+| **GRU, with past accidents (final model)** | **0.4704** (5.1% better) | **0.5895** (5.6% better) |
+
+ **Effect of rain in 2022**, compared with matched dry hours.
+
+| Factor | Real accidents (iteration 2) | Predictions of the network |
+|---|---|---|
+| **Any measurable rain** | ×1.60 (1.48 to 1.78) | ×1.46 |
+| Trace of rain | ×1.19 | ×1.19 |
+| Light rain | ×1.50 | ×1.39 |
+| Moderate rain | ×1.98 | ×1.63 |
+| Heavy rain | ×1.72 | ×1.67 |
+| Snow | ×2.02 | ×1.79 |
+
+ **What I take from it :**
+ - The network beats iteration 1, mainly because it knows the recent level of accidents. Without it, deep learning did worse than the regression.
+ - Weather improves the predictions in rainy hours (5.9%), but not visibly over all hours.
+ - The network learned that rain and snow increase accidents, but it slightly underestimates the effect. This is the only one of my 6 success rules that failed (×1.46, when at least ×1.48 was needed).
+ - The GRU is not better than the simpler MLP.
+
+## Limits
+
+ - The audit shows what the model learned, not what causes accidents.
+ - The model uses the weather measured during the hour. A real forecast would be less precise.
+ - One year of training and one year of test.
+
+## Files
+
+ - `reports/iteration_3_scores_small.json` : the scores.
+ - `reports/iteration_3_audit_small.csv` : the reaction of the network to each weather factor.
+ - `data/processed/iteration_3_*_small.pt` : the trained networks and their predictions (not in git, the notebook creates them).

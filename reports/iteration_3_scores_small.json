@@ -1,0 +1,45 @@
+{
+  "dataset": "small",
+  "final_model": "D, GRU",
+  "metric": "mean Poisson deviance on the test year, lower is better",
+  "test_rows": 378831,
+  "scores": {
+    "Iteration 1, place and time": {
+      "all hours": 0.49703,
+      "rainy hours": 0.66638
+    },
+    "Iteration 1, with weather": {
+      "all hours": 0.49542,
+      "rainy hours": 0.62456
+    },
+    "Boosted trees": {
+      "all hours": 0.47382,
+      "rainy hours": 0.59758
+    },
+    "A": {
+      "all hours": 0.51473,
+      "rainy hours": 0.68083
+    },
+    "B, MLP": {
+      "all hours": 0.50931,
+      "rainy hours": 0.63199
+    },
+    "B, GRU": {
+      "all hours": 0.51288,
+      "rainy hours": 0.63855
+    },
+    "C": {
+      "all hours": 0.47005,
+      "rainy hours": 0.62614
+    },
+    "D, MLP": {
+      "all hours": 0.47117,
+      "rainy hours": 0.58815
+    },
+    "D, GRU": {
+      "all hours": 0.4704,
+      "rainy hours": 0.5895
+    }
+  },
+  "false_alarm_ratio": 1.0042
+}

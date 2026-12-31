@@ -1,0 +1,31 @@
+factor,estimate,ratio,low,high
+rain: any measurable,iteration 2,1.5973,1.4774,1.778
+rain: any measurable,"model, pairs",1.4556,1.4237,1.4849
+rain: any measurable,"model, what-if",1.4508,1.4222,1.4885
+rain: trace,iteration 2,1.1919,1.104,1.3263
+rain: trace,"model, pairs",1.1912,1.1453,1.2455
+rain: trace,"model, what-if",1.1893,1.1474,1.243
+rain: light,iteration 2,1.4999,1.4103,1.6349
+rain: light,"model, pairs",1.3946,1.3609,1.4251
+rain: light,"model, what-if",1.3891,1.3608,1.4268
+rain: moderate,iteration 2,1.9812,1.7035,2.4627
+rain: moderate,"model, pairs",1.6299,1.5874,1.6851
+rain: moderate,"model, what-if",1.6392,1.5914,1.7
+rain: heavy,iteration 2,1.7215,1.4014,2.3841
+rain: heavy,"model, pairs",1.6697,1.6022,1.7483
+rain: heavy,"model, what-if",1.6445,1.5845,1.7365
+Snow,iteration 2,2.0202,1.5661,2.471
+Snow,"model, pairs",1.7914,1.6018,2.0392
+Snow,"model, what-if",1.7658,1.5669,2.0376
+"Low visibility, under 3 miles",iteration 2,1.0203,0.8642,1.1762
+"Low visibility, under 3 miles","model, pairs",0.9975,0.9749,1.0205
+"Strong wind, 20 mph or more",iteration 2,0.9976,0.891,1.1149
+"Strong wind, 20 mph or more","model, pairs",0.9604,0.9368,0.9866
+"Freezing, 32 F or less",iteration 2,1.0939,0.9417,1.2765
+"Freezing, 32 F or less","model, pairs",1.0475,1.0221,1.0794
+"Hot, 90 F or more",iteration 2,0.9809,0.9211,1.0511
+"Hot, 90 F or more","model, pairs",1.0209,1.0093,1.0341
+"Very humid, 90% or more",iteration 2,1.0093,0.921,1.1009
+"Very humid, 90% or more","model, pairs",0.9571,0.9377,0.979
+"Low pressure, under 1009 hPa",iteration 2,0.9796,0.9171,1.0571
+"Low pressure, under 1009 hPa","model, pairs",1.0092,1.0003,1.0207

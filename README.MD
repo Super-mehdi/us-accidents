@@ -10,6 +10,20 @@
  
  **AI assistant :** Permitted. I am using OpenCode (I am broke haha) and Claude Code.
 
+# Interactive report
+
+ The whole project can be explored in [`reports/presentation.html`](reports/presentation.html), in English and in French: the methods, the results, the limits and a glossary.
+
+ **How to open it :** download the file and open it in a browser. It works without internet, and there is nothing to install.
+
+ **What you can do with it :**
+ - Change the place, the time and the weather, and see how many accidents the regression expects.
+ - Replay the matched pairs on real hours, one step at a time.
+ - Give a real rainy hour of 2022 dry weather instead, and see how the network reacts.
+ - Compare the effects found by the three iterations.
+
+ **Keys :** arrows to change slide, `D` for details, `G` for the glossary, `L` for the language, `F` for full screen.
+
 # Research 
 
  I read around the topic before starting, some papers only partly (abstracts or excerpts).
